@@ -8,7 +8,9 @@ let nextOrder = 1001;
 
 async function loadShelf() {
   if (shelf.length === 0) {
-    const response = await fetch('/products.json');
+    // under the base path, like every file from public/
+    const response =
+      await fetch(`${import.meta.env.BASE_URL}products.json`);
     shelf = await response.json();
   }
   return shelf;

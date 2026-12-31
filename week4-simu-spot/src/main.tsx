@@ -13,7 +13,13 @@ import { ThemeProvider } from './state/ThemeProvider'
 async function startMockApi() {
   if (!DEMO_API) return;
   const { worker } = await import('./mocks/browser');
-  await worker.start({ onUnhandledFrame: 'bypass' });
+  await worker.start({
+    // public/ files sit under the base path, as on GitHub Pages
+    serviceWorker: {
+      url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
+    },
+    onUnhandledFrame: 'bypass',
+  });
 }
 
 const queryClient = new QueryClient();
@@ -24,7 +30,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <BrowserRouter useTransitions={false}>
+        <BrowserRouter basename={import.meta.env.BASE_URL}
+          useTransitions={false}>
           <BasketProvider>
             <App />
           </BasketProvider>
