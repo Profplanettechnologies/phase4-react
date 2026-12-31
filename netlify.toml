@@ -1,0 +1,11 @@
+# Netlify: Simu Spot lives in a folder of this repository
+[build]
+  base = "week4-simu-spot"
+  command = "npm run build"
+  publish = "dist"            # inside week4-simu-spot
+
+# any address with no file gets the app's page, status 200
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
