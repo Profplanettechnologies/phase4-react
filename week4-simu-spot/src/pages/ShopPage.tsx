@@ -121,31 +121,34 @@ export function ShopPage() {
           Updating stock...
         </p>
       )}
-      {load.status === 'pending' && (
-        <p role="status" className="py-8 text-center">
-          Loading products...
-        </p>
-      )}
-      {load.isError && load.data === undefined && (
-        <div role="alert" className="rounded-xl border border-red-700 p-4">
-          <p>We could not load the products. Please try again.</p>
-          <button type="button"
-            onClick={() => load.refetch()}
-            className="mt-2 rounded bg-emerald-700 px-3 py-2 text-white
-              hover:bg-emerald-800">
-            Try again
-          </button>
-        </div>
-      )}
-      {load.isError && load.data !== undefined && (
-        <p role="alert" className="text-sm text-red-700 dark:text-red-300">
-          We could not update the stock. These may be out of date.
-        </p>
-      )}
-      {load.data !== undefined && (
-        <ProductList key={`${category}|${q}`} products={sorted}
-          onClearFilters={() => navigate('/')} />
-      )}
+      {/* a screen of room for the list: the footer stays put */}
+      <div className="min-h-screen">
+        {load.status === 'pending' && (
+          <p role="status" className="py-8 text-center">
+            Loading products...
+          </p>
+        )}
+        {load.isError && load.data === undefined && (
+          <div role="alert" className="rounded-xl border border-red-700 p-4">
+            <p>We could not load the products. Please try again.</p>
+            <button type="button"
+              onClick={() => load.refetch()}
+              className="mt-2 rounded bg-emerald-700 px-3 py-2 text-white
+                hover:bg-emerald-800">
+              Try again
+            </button>
+          </div>
+        )}
+        {load.isError && load.data !== undefined && (
+          <p role="alert" className="text-sm text-red-700 dark:text-red-300">
+            We could not update the stock. These may be out of date.
+          </p>
+        )}
+        {load.data !== undefined && (
+          <ProductList key={`${category}|${q}`} products={sorted}
+            onClearFilters={() => navigate('/')} />
+        )}
+      </div>
     </>
   );
 }
